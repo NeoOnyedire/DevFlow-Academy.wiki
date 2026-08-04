@@ -1,5 +1,5 @@
 
-## ✅ ## Resolved since last pass
+## ✅ Resolved since last pass
 - **Full account deletion shipped.** `api/admin/[action].ts`'s `delete-account` action removes the Redis user record (via `deleteUser` in `api/_lib/users.ts`) plus every dependent Postgres row (`user_progress`, `lesson_progress`, `leaderboard_entries`) in one shot, logged to `admin_actions`. `AdminPage.tsx` has a "Delete account" button per user with a confirm dialog. This closes the GDPR-style hard-delete gap from the previous pass.
 - **AI-moderation rejections are now in the audit trail.** `api/moderate-review.ts`'s `logRejection()` writes every AI-rejected review to `admin_actions` (action: `ai-review-rejected`, with rating/comment/reply in `details`), so a wrongly-rejected genuine review can now be traced after the fact — previously only manual admin overrides were logged.
 - **One-time admin user-list backfill has a real trigger.** `backfillAllUsersSet()` (SCANs Redis for `devflow:user:*` and adds any missing id to `devflow:all-users`) is wired to a `backfill-users` admin action and a "Backfill user list" button on `AdminPage.tsx` — no longer just a "worth adding" note, it's live and safely re-runnable.
