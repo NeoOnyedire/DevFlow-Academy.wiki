@@ -14,7 +14,10 @@
 - **Email verification + password reset**, with rate limiting and generic responses.
 - **GitHub OAuth**, full authorization-code flow with CSRF state check and secure session creation.
 - **Gitter chat persistence** in `sessionStorage`, cleared on logout.
+- **Gitter AI setup is dismissible** — clicking outside the optional AI setup or pressing Escape closes it without interrupting Gitter Lite.
+- **Light-mode page palettes are consistent** — Practice, Progress, and the landing-page footer use the light canvas instead of the original full-page yellow.
 - **`GitterHelper`'s index bug is fixed.**
+- **Routes are lazy-loaded** in `App.tsx`, including the admin page.
 - **Real SQL leaderboard**, ranked via `RANK() OVER (...)`.
 - **Server-side progress syncing** across devices via Postgres `user_progress`.
 - **Dynamic auth routing**, consolidated into one function to stay under the Hobby-plan Serverless Function cap.
@@ -49,7 +52,6 @@
 - **No centralized API error handler.** Nearly every endpoint repeats similar `try/catch` blocks.
 - **No API versioning.** `/api/v1` would ease future breaking changes.
 - **No OpenAPI/Swagger documentation.**
-- **Lazy-load routes.** `App.tsx` still imports every page eagerly, including `AdminPage`, which every visitor's bundle includes even though only one account can use it. `React.lazy` + `Suspense` would help; `/admin` is the obvious first candidate.
 - **No loading skeletons** for GSAP-heavy pages during first paint.
 - Allow users to edit or delete their own reviews.
 - Show "Last synced" status for course progress.
@@ -96,7 +98,7 @@
 - AI code review challenges.
 - Accessibility audit.
 - Localization.
-- Tests — still zero. Vitest for unit tests, Playwright for e2e, CI quality gates.
+- Expand the existing Vitest unit tests and Playwright learner-journey tests; maintain and extend the CI checks as coverage grows.
 
 ## 🔵 Long-term goals
 
