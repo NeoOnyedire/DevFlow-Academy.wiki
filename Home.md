@@ -2,6 +2,7 @@
 ## ✅ Resolved since last pass
 - **Full account deletion shipped.** `api/admin/[action].ts`'s `delete-account` action removes the Redis user record (via `deleteUser` in `api/_lib/users.ts`) plus every dependent Postgres row (`user_progress`, `lesson_progress`, `leaderboard_entries`) in one shot, logged to `admin_actions`. `AdminPage.tsx` has a "Delete account" button per user with a confirm dialog. This closes the GDPR-style hard-delete gap from the previous pass.
 - **CI checks run on pull requests and pushes to `main`.** `.github/workflows/ci.yml` uses Node.js 22 to run lint, unit tests, TypeScript checks, Playwright learner-journey tests (Chromium), and high-severity dependency audits; the production build runs after all five checks pass. The workflow can also be started manually.
+- **Dashboard achievements replace placeholder badges.** Seven achievements unlock from account-backed activity: completed course modules, weekly challenge completions, and a submitted course review. The dashboard shows earned and locked achievements and reports when progress data cannot be verified.
 - **AI-moderation rejections are now in the audit trail.** `api/moderate-review.ts`'s `logRejection()` writes every AI-rejected review to `admin_actions` (action: `ai-review-rejected`, with rating/comment/reply in `details`), so a wrongly-rejected genuine review can now be traced after the fact — previously only manual admin overrides were logged.
 - **One-time admin user-list backfill has a real trigger.** `backfillAllUsersSet()` (SCANs Redis for `devflow:user:*` and adds any missing id to `devflow:all-users`) is wired to a `backfill-users` admin action and a "Backfill user list" button on `AdminPage.tsx` — no longer just a "worth adding" note, it's live and safely re-runnable.
 - **Basic admin search added.** `AdminPage.tsx` now has a client-side search box over the users table (name, email, GitHub username), addressing part of "admin panel is functional, not pretty." Pagination is still absent — see below.
@@ -83,7 +84,6 @@
 - Expand the guided, single-file merge-conflict exercise into a more flexible simulator with multiple files and conflict regions.
 - Repository import — connect a real GitHub repo for personalized recommendations.
 - Persistent AI mentor — let Gitter remember progress across sessions instead of resetting on logout.
-- Real achievement system, replacing placeholder badges.
 - Learning streak calendar.
 - Public learner profiles.
 - Portfolio export (PDF/share page).
