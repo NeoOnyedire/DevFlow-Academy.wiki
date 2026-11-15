@@ -16,6 +16,8 @@
 - **Gitter chat persistence** in `sessionStorage`, cleared on logout.
 - **Gitter AI setup is dismissible** — clicking outside the optional AI setup or pressing Escape closes it without interrupting Gitter Lite.
 - **Light-mode page palettes are consistent** — Practice, Progress, and the landing-page footer use the light canvas instead of the original full-page yellow.
+- **Interactive Git sandbox shipped for lesson tasks.** `GitSandbox.tsx` models files, staging, commits, branches, merges, and a guided single-file conflict-resolution flow.
+- **Automated accessibility checks added** to Playwright learner journeys with Axe; coverage is partial, not a full accessibility audit.
 - **`GitterHelper`'s index bug is fixed.**
 - **Routes are lazy-loaded** in `App.tsx`, including the admin page.
 - **Real SQL leaderboard**, ranked via `RANK() OVER (...)`.
@@ -56,7 +58,7 @@
 - Allow users to edit or delete their own reviews.
 - Show "Last synced" status for course progress.
 - Add profile avatar customization.
-- Add account settings page (beyond theme).
+- Add editable account/profile controls; `/settings` currently shows the signed-in profile summary and theme preferences.
 - Cache leaderboard responses using HTTP cache headers.
 - Cache course metadata to reduce repeated API requests.
 
@@ -76,8 +78,8 @@
 
 ## 🟢 Feature ideas worth considering
 
-- Interactive Git Sandbox — **partially done**: `GitSandbox.tsx` already simulates a real subset of Git commands against in-memory repo state for lesson tasks. Worth considering: promote it to a standalone page (not just embedded in lessons) for free-form practice.
-- Interactive merge conflict simulator (beyond the current `ScenarioPlaySection` decision-card version).
+- Promote the lesson Git sandbox to a standalone page for free-form practice.
+- Expand the guided, single-file merge-conflict exercise into a more flexible simulator with multiple files and conflict regions.
 - Repository import — connect a real GitHub repo for personalized recommendations.
 - Persistent AI mentor — let Gitter remember progress across sessions instead of resetting on logout.
 - Real achievement system, replacing placeholder badges.
@@ -96,7 +98,7 @@
 - Push notifications.
 - Git branching visualizer.
 - AI code review challenges.
-- Accessibility audit.
+- Complete a broader manual accessibility audit across routes, devices, and assistive technologies; automated Axe checks currently cover selected learner journeys.
 - Localization.
 - Expand the existing Vitest unit tests and Playwright learner-journey tests; maintain and extend the CI checks as coverage grows.
 
