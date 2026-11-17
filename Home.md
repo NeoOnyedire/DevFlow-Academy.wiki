@@ -3,6 +3,7 @@
 - **Full account deletion shipped.** `api/admin/[action].ts`'s `delete-account` action removes the Redis user record (via `deleteUser` in `api/_lib/users.ts`) plus every dependent Postgres row (`user_progress`, `lesson_progress`, `leaderboard_entries`) in one shot, logged to `admin_actions`. `AdminPage.tsx` has a "Delete account" button per user with a confirm dialog. This closes the GDPR-style hard-delete gap from the previous pass.
 - **CI checks run on pull requests and pushes to `main`.** `.github/workflows/ci.yml` uses Node.js 22 to run lint, unit tests, TypeScript checks, Playwright learner-journey tests (Chromium), and high-severity dependency audits; the production build runs after all five checks pass. The workflow can also be started manually.
 - **Dashboard achievements replace placeholder badges.** Seven achievements unlock from account-backed activity: completed course modules, weekly challenge completions, and a submitted course review. The dashboard shows earned and locked achievements and reports when progress data cannot be verified.
+- **Role-specific guided capstones are live.** Junior Dev, DevOps, and Career Mode each have a six-step project guide at `/capstone`, with account-backed progress for signed-in learners and browser-saved progress for guests. Each linked GitHub repository currently contains a README guide but no runnable project scaffold; add starter code before describing these as code starters.
 - **AI-moderation rejections are now in the audit trail.** `api/moderate-review.ts`'s `logRejection()` writes every AI-rejected review to `admin_actions` (action: `ai-review-rejected`, with rating/comment/reply in `details`), so a wrongly-rejected genuine review can now be traced after the fact — previously only manual admin overrides were logged.
 - **One-time admin user-list backfill has a real trigger.** `backfillAllUsersSet()` (SCANs Redis for `devflow:user:*` and adds any missing id to `devflow:all-users`) is wired to a `backfill-users` admin action and a "Backfill user list" button on `AdminPage.tsx` — no longer just a "worth adding" note, it's live and safely re-runnable.
 - **Basic admin search added.** `AdminPage.tsx` now has a client-side search box over the users table (name, email, GitHub username), addressing part of "admin panel is functional, not pretty." Pagination is still absent — see below.
@@ -70,10 +71,10 @@
 
 - **Gitter AI doesn't stream.** Responses arrive all at once instead of token-by-token.
 - **Certificates are still conceptual only.** No actual downloadable certificate on course completion.
-- **Dashboard streak, badges, and rankings are still simplified placeholders**, calculated with basic heuristics rather than real activity history.
+- **Achievements and leaderboard scores are real; streaks are not yet date-based.** Achievements derive from saved module completions, challenge history, and course-review status, and leaderboard scores are persisted. Scenario-play streaks are still a simple play-count heuristic rather than a history of consecutive days.
 - **No user profile page** showing achievements, certificates, completed modules, leaderboard history, or linked GitHub account in one place.
 - **No notification system.** Success messages disappear instead of a persistent notification center.
-- **No optimistic UI updates.** Reviews, leaderboard submissions, progress updates, and admin actions all wait for a server round-trip.
+- **Optimistic UI behavior is inconsistent.** Some course progress updates are optimistic, while reviews, leaderboard submissions, and admin actions wait for a server round-trip; define a consistent approach with rollback and error feedback.
 - **Review moderation feedback could be clearer.** A rejected review just shows the AI's reply as an error — a "revise and resubmit" state keeping the draft text visible would feel less like a dead end.
 
 ---
@@ -89,19 +90,23 @@
 - Portfolio export (PDF/share page).
 - Bookmark lessons.
 - Search/filter on the Learn page.
-- More weekly challenges — the current pool (`CHALLENGE_TEMPLATES`) is still only 4 entries.
+- More weekly challenges — the current pool (`CHALLENGE_TEMPLATES`) contains four templates.
 - Community discussion board.
 - Full analytics on the admin dashboard — signups over time, completion-rate trends, a dedicated moderation queue for AI-flagged reviews (the audit log now exists — this would be the UI on top of it).
 - Instructor dashboard.
 - Basic first-party analytics.
-- Offline support (PWA).
-- Mobile install support.
+- Offline support and mobile installation (PWA).
 - Push notifications.
 - Git branching visualizer.
 - AI code review challenges.
 - Complete a broader manual accessibility audit across routes, devices, and assistive technologies; automated Axe checks currently cover selected learner journeys.
 - Localization.
 - Expand the existing Vitest unit tests and Playwright learner-journey tests; maintain and extend the CI checks as coverage grows.
+- Add runnable, minimal starter-code scaffolds to the three capstone repositories; their READMEs currently describe projects learners must build from scratch.
+
+## Code review activity
+
+GitHub code-review activity should reflect useful reviews that were actually submitted. Review projects you understand, read the diff, leave specific actionable feedback, and submit the review with GitHub's **Review changes** control. Merging a pull request or leaving an unsubmitted comment is not a substitute for a review; do not create trivial reviews to inflate activity.
 
 ## 🔵 Long-term goals
 
